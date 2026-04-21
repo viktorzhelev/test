@@ -1,0 +1,60 @@
+<wsdl:definitions xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.bulstrad.bg/if/roadpolice/external/v1" xmlns:mt="http://www.bulstrad.bg/if/roadpolice/types/v1" name="RoadPoliceDataServiceExternal" targetNamespace="http://www.bulstrad.bg/if/roadpolice/external/v1">
+	<wsdl:documentation>
+
+		 Service overview:
+            Exposes Road Police provided data coming from EISOUKR and registered in INSIS:
+              - getVehicleData - returns the original data about a vehicle that is registered in 
+              Road Policy systems. Data is returned when EISOUKR facade is invoked upon application 
+              registration. Based on the legislation this is the data insurance companies and agents are allowed to work with.
+          Change log:
+            - v1.0:
+             changed by: anatoli.atanasov@expleo.pro
+             changed on: 30.10.2017
+
+             changes:
+                - Initial creation.
+
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://www.bulstrad.bg/if/roadpolice/types/v1" elementFormDefault="qualified">
+			<xsd:include schemaLocation="../../schemas/RoadPoliceDataServiceMessageTypes_v1.0.xsd"/>
+            <xsd:element name="getVehicleDataRequest" type="mt:GetVehicleDataRequest"/>
+        	<xsd:element name="getVehicleDataResponse" type="mt:GetVehicleDataResponse"/>
+		</xsd:schema>
+	</wsdl:types>
+
+	<wsdl:message name="getVehicleDataRequestMsg">
+		<wsdl:part name="request" element="mt:getVehicleDataRequest"/>
+	</wsdl:message>
+
+	<wsdl:message name="getVehicleDataResponseMsg">
+		<wsdl:part name="response" element="mt:getVehicleDataResponse"/>
+	</wsdl:message>
+
+	<wsdl:portType name="roadPoliceDataServiceExternalPortType">
+		<wsdl:operation name="getVehicleData">
+			<wsdl:input message="tns:getVehicleDataRequestMsg"/>
+      		<wsdl:output message="tns:getVehicleDataResponseMsg"/>
+		</wsdl:operation>
+	</wsdl:portType>
+
+	<wsdl:binding name="roadPoliceDataServiceExternalSoap11" type="tns:roadPoliceDataServiceExternalPortType">
+		<soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+		<wsdl:operation name="getVehicleData">
+			<soap:operation soapAction="http://www.bulstrad.bg/if/roadpolice/external/v1/getVehicleData"/>
+			<wsdl:input>        
+				<soap:body use="literal" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+
+	<wsdl:service name="roadPoliceDataServiceExternal">
+    	<wsdl:port binding="tns:roadPoliceDataServiceExternalSoap11" name="roadPoliceDataServiceExternalSoap11">
+      		<soap:address location="https://wеbint-test.bulstrad.bg:7041/services/extMediator/roadPoliceData"/>
+    	</wsdl:port>
+  	</wsdl:service>
+</wsdl:definitions>
